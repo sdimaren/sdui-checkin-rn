@@ -1,0 +1,158 @@
+{
+  "moodCheck": {
+    "id": "step-1",
+    "title": "Mood Check",
+    "components": [
+      {
+        "type": "progress_bar",
+        "props": { "current": 1, "total": 3 }
+      },
+      {
+        "type": "card",
+        "props": {
+          "style": {
+            "backgroundColor": "#FFF",
+            "padding": 32,
+            "borderRadius": 24
+          }
+        },
+        "children": [
+          {
+            "type": "hero_header",
+            "props": {
+              "title": "How are you feeling?",
+              "subtitle": "Take a moment to rate your day so far."
+            }
+          },
+          {
+            "type": "mood_tracker",
+            "props": {
+              "storageKey": "mood",
+              "label": "Mood (1-10)",
+              "min": 1,
+              "max": 10,
+              "step": 1,
+              "accessibilityLabel": "Mood slider from 1 to 10"
+            }
+          },
+          {
+            "type": "submit_action",
+            "props": {
+              "title": "Next",
+              "intent": "primary",
+              "action": {
+                "type": "network_request",
+                "mutation": "submitStep",
+                "payload": { "stepId": "step-1" }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "reflection": {
+    "id": "step-2",
+    "title": "Reflection",
+    "components": [
+      {
+        "type": "progress_bar",
+        "props": { "current": 2, "total": 3 }
+      },
+      {
+        "type": "hero_header",
+        "props": {
+          "title": "Reflection",
+          "subtitle": "What is on your mind?"
+        }
+      },
+      {
+        "type": "journal_input",
+        "props": { "storageKey": "notes", "label": "Notes" }
+      },
+      {
+        "type": "submit_action",
+        "props": {
+          "title": "Complete",
+          "action": {
+            "type": "network_request",
+            "mutation": "submitStep",
+            "payload": { "stepId": "step-2" }
+          }
+        }
+      }
+    ]
+  },
+  "reflectionFallback": {
+    "id": "step-2",
+    "title": "Reflection",
+    "components": [
+      {
+        "type": "progress_bar",
+        "props": { "current": 2, "total": 3 }
+      },
+      {
+        "type": "hero_header",
+        "props": {
+          "title": "Reflection",
+          "subtitle": "Let's try a simpler question."
+        }
+      },
+      {
+        "type": "journal_input",
+        "props": { "storageKey": "notes", "label": "Notes" }
+      },
+      {
+        "type": "submit_action",
+        "props": {
+          "title": "Complete",
+          "action": {
+            "type": "network_request",
+            "mutation": "submitStep",
+            "payload": { "stepId": "step-2" }
+          }
+        }
+      }
+    ]
+  },
+  "completion": {
+    "id": "step-3",
+    "title": "Complete",
+    "components": [
+      {
+        "type": "progress_bar",
+        "props": { "current": 3, "total": 3 }
+      },
+      {
+        "type": "card",
+        "props": {},
+        "children": [
+          {
+            "type": "hero_header",
+            "props": {
+              "title": "All done!",
+              "subtitle": "Thanks for checking in today."
+            }
+          },
+          {
+            "type": "success_animation",
+            "props": {
+              "message": "Check-in complete! Keep the momentum going."
+            }
+          },
+          {
+            "type": "submit_action",
+            "props": {
+              "title": "Back to Home",
+              "intent": "secondary",
+              "action": {
+                "type": "network_request",
+                "mutation": "resetFlow"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
